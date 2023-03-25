@@ -2,8 +2,8 @@
 * Remote Wheel Sender (v0.3.0 or higher)
 * [VNyan](https://suvidriel.itch.io/vnyan)
 * [VSeeFace](https://www.vseeface.icu/); other 3D motion capture software may also work as well, as long as it can produce VMC output
-* Wheel/Pedal VNyan Props (see [the vnyan directory in the repository](/vnyan))
-* VNyan Node Graph (see [the vnyan directory in the repository](/vnyan))
+* Wheel/Pedal VNyan Props (see [the vnyan directory in the repository](/barinzaya/remote-wheel/tree/main/vnyan))
+* VNyan Node Graph (see [the vnyan directory in the repository](/barinzaya/remote-wheel/tree/main/vnyan))
 
 These instructions assume an existing setup of VNyan and VSeeFace, and the specifics of setting them up are not covered here. Necessary configuration changes to accommodate use with the Sender will be covered here, though.
 
