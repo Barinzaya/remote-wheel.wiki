@@ -56,7 +56,7 @@ You may also want to adjust the Arm Angle slider here so your arms are at your s
 All other settings should be able to be set as normal. Any settings that affect the tracking (e.g. body stiffness) will be passed through the Sender as-is; only the arms will be reposed.
 
 # VNyan Setup
-There are 2 major things you'll need to set up in VNyan: the prop (for the wheel itself) and the node graph (which links the inputs to the rotation of the wheel).
+There are 2 major things you'll need to set up in VNyan: the prop (for the wheel itself) and the node graph (which links the inputs to the motion of the wheel/pedals).
 
 To add the prop, click the Props dialog, then click the Add Prop button. Select the `vnprop` file for the wheel. Ensure that the linked bone is set to `World`\*, then adjust the wheel's position and rotation so that the wheel matches the avatar's hands (if posed). The position will likely be very similar to the position configured for the wheel in the Sender. When using the provided wheel prop, the Rotation correct rotation will likely be X = 270, Y = 0, Z = 0.
 
