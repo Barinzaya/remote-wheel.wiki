@@ -1,9 +1,8 @@
 # Requirements
 * Remote Wheel Sender (v0.3.0 or higher)
-* [VNyan](https://suvidriel.itch.io/vnyan)
+* [VNyan](https://suvidriel.itch.io/vnyan) (v1.1.17 or higher)
 * [VSeeFace](https://www.vseeface.icu/); other 3D motion capture software may also work as well, as long as it can produce VMC output
 * Wheel/Pedal VNyan Props (see [the vnyan directory in the repository](/barinzaya/remote-wheel/tree/main/vnyan))
-* VNyan Node Graph (see [the vnyan directory in the repository](/barinzaya/remote-wheel/tree/main/vnyan))
 
 These instructions assume an existing setup of VNyan and VSeeFace, and the specifics of setting them up are not covered here. Necessary configuration changes to accommodate use with the Sender will be covered here, though.
 
@@ -56,13 +55,13 @@ You may also want to adjust the Arm Angle slider here so your arms are at your s
 All other settings should be able to be set as normal. Any settings that affect the tracking (e.g. body stiffness) will be passed through the Sender as-is; only the arms will be reposed.
 
 # VNyan Setup
-There are 2 major things you'll need to set up in VNyan: the prop (for the wheel itself) and the node graph (which links the inputs to the motion of the wheel/pedals).
+There are 2 major things you'll need to set up in VNyan: the props for the wheel and pedals (as desired) and the VMC tracker (which is used to position and rotate the wheel).
 
-To add the prop, click the Props dialog, then click the Add Prop button. Select the `vnprop` file for the wheel. Ensure that the linked bone is set to `World`\*, then adjust the wheel's position and rotation so that the wheel matches the avatar's hands (if posed). The position will likely be very similar to the position configured for the wheel in the Sender. When using the provided wheel prop, the correct rotation will likely be X = 270, Y = 0, Z = 0.
+To add the VMC tracker, open General Settings in VNyan, and under the Tracking Layers tab, find the "VMC Tracker Mapping" button at the end of section 2 (below the VMC receiver settings but above the ARKit settings). In the dropdown, select an unused tracker slot and note its number. If in doubt, Tracker 1 should be fine. Check that the Serial Number/Name field is empty, then enter `Wheel` (case sensitive). You may then close the dialogs.
 
-To add the node graph, open the Settings bar at the top, then click on Node Graphs. **If you already have a node graph, make sure to click Add New Graph at the top first, as the next step will replace the currently-selected node graph.** Then click Load in the bottom-right corner, and select the node graph file (`.json`).
+To add the prop, click the Props dialog, then click the Add Prop button. Select the `vnprop` file for the wheel. Ensure that the linked bone is set to the same tracker you configured above. **Before starting to tweak the position and rotation of the wheel**, ensure that VSeeFace and the Remote Wheel Sender are running. Your avatar's hands should be posed, and the wheel should be roughly between the avatar's hands. Because it is tied to the tracker for the wheel being sent by the Remote Wheel software, the wheel prop will automatically move to reflect the position and rotation of the wheel in the Remote Wheel Sender's configuration.
 
-\* The default configuration for the single/avatar PC also sends the position and rotation of the wheel as a VMC tracker with a serial of `Wheel`. You may also link the wheel prop to that tracker, rather than using the node graph-based rotation that the provided prop uses. The provided assets don't use this setup, as support for linking to trackers was added to VNyan after the assets were created, but this method should be considered preferred if making your own wheel prop, as it allows the wheel prop to move automatically if the wheel position in the Sender is changed.
+Finally, adjust the wheel prop's position, rotation, and scale so that it fits in the avatar's hands. You will most likely only want to change the Z value of the wheel's position, and when using the provided wheel prop, the correct rotation will likely be X = 270, Y = 0, Z = 0.
 
 # When Not Racing
 If you do a mix of racing streams and other streams, you may want to be able to quickly bypass the wheel tracking. The Sender application itself provides no convenient option for disabling the arm posing while it is running, and when it isn't running, VNyan won't receive tracking data.
