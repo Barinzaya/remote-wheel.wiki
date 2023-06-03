@@ -1,6 +1,6 @@
 # Requirements
 * Remote Wheel Sender (v0.3.0 or higher)
-* [VNyan](https://suvidriel.itch.io/vnyan) (v1.1.17 or higher)
+* [VNyan](https://suvidriel.itch.io/vnyan) (v1.1.7 or higher)
 * [VSeeFace](https://www.vseeface.icu/); other 3D motion capture software may also work as well, as long as it can produce VMC output
 * Wheel/Pedal VNyan Props (see [the vnyan directory in the repository](/barinzaya/remote-wheel/tree/main/vnyan))
 
